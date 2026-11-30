@@ -43,6 +43,16 @@ PizzaHub is a full-stack, role-based pizza ordering and delivery platform that c
 
 Server repo: Node.js, Express, MongoDB, `jose` (JWT verification), Stripe.
 
+## 📦 Dependencies
+
+Some of the main packages used in this project are:
+
+`next`, `react`, `react-dom`, `better-auth`, `mongodb`, `jose`, `stripe`, `framer-motion`, `sonner`, `lucide-react`, `tailwindcss`, and `@base-ui/react`.
+
+The project also uses TypeScript for type safety and development.
+
+The complete list of dependencies and development dependencies can be found in the project's `package.json` file.
+
 ## 🚀 Getting Started (client)
 
 ```bash
