@@ -14,7 +14,6 @@ PizzaHub is a full-stack, role-based pizza ordering and delivery platform that c
 
 ![Pizzahub Screenshot](./public/images/pizzahub-homepage.png)
 
-
 ## ✨ Key Features
 
 1. **Authentication & roles** — Email/password + Google via Better Auth; JWT-based API auth; Customer / Vendor / Admin role-based access (verified server-side, not just hidden links).
@@ -90,9 +89,9 @@ STRIPE_WEBHOOK_SECRET=your-stripe-webhook-secret
 
 # ImgBB
 IMGBB_API_KEY=your-imgbb-api-key
+```
 
 **5. Start the development server**
-```
 
 Seed demo data (admin + demo vendor/customer + 24 approved items):
 
@@ -112,9 +111,9 @@ Open http://localhost:3000.
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@pizzahub.com` | `Admin1234` |
-| Vendor | `vendor@pizzahub.com` | `Vendor1234` |
-| Customer | `customer@pizzahub.com` | `Customer1234` |
+| Admin | `admin1@gmail.com` | `Ab1234` |
+| Vendor | `vendor1@gmail.com` | `Ab1234` |
+| Customer | `customer1@gmail.com` | `Ab1234` |
 
 ### Server environment variables
 
@@ -159,9 +158,11 @@ IMGBB_API_KEY=
 ## 🏆 Challenge Implementation Notes
 
 **1. Advanced search + sorting (API query params)**
+
 `/browse-menu` writes `search`, `category`, `location`, `sort` to the URL. The server's `GET /menu-items` builds the Mongo query: case-insensitive regex on name, exact category/location, a `status: approved` guard, and `sort=price-asc|price-desc` → `{ price: ±1 }`.
 
 **2. JWT / token verification (Express middleware flow)**
+
 The client's `getToken()` requests a short-lived JWT from Better Auth (`/api/auth/token`); it is signed with Better Auth's asymmetric key (EdDSA) and sent as `Authorization: Bearer`. The Express server's `requireAuth` verifies the signature + expiry against the client's JWKS (`/api/auth/jwks`) with `jose` (`401` if invalid/expired), reloads the user from the DB for an authoritative role/blocked state, then `requireRole(...)` enforces roles (`403`). Ownership is checked before any update/delete.
 
 ## 🔐 Security Notes
@@ -183,5 +184,3 @@ The client's `getToken()` requests a short-lived JWT from Better Auth (`/api/aut
 - Tailwind CSS — https://tailwindcss.com
 - ImgBB — https://imgbb.com
 - Motion (framer-motion) — https://motion.dev
-
-
